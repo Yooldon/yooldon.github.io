@@ -1,6 +1,6 @@
 ---
 title: 写作与维护手册
-order: 2
+order: 1
 date: 2026-11-27
 type: guide
 status: settled

@@ -240,3 +240,16 @@ pnpm watch:push
 1. **建文件 = 加页面，建文件夹 = 加分组**
 2. **标题决定右侧目录**，所以标题要写得像问题
 3. **写完 `pnpm ship`**，一分钟上线
+
+## 加一篇笔记
+
+四步，都不需要改配置：
+
+1. 在对应分区下新建文件，例如 `docs/knowledge/method/my-note.md`。
+2. 写 frontmatter：`title` 必填，`date`、`order`、`type` 选填。
+3. 写正文：一句话定义 → 表格 → 坑 → 例子 → 我的判断。
+4. `git add . && git commit -m "note: my-note" && git push`，等一分钟自动上线。
+
+::: tip 排序
+想把它固定在分类第一位，加 `order: 1`；不写就是按日期倒序排。
+:::

@@ -5,7 +5,7 @@ order: 0
 
 # 快速开始
 
-这一栏不讲知识，只讲**这个站怎么用**。看完这三节，你就能自己加笔记、改样式、发布上线。
+本站**用法指南**。包括三节内容，加笔记增删修改笔记内容、更改样式、发布上线。
 
 ## 四个分区
 
@@ -47,3 +47,32 @@ order: 0
 这个仓库的 Pages 构建源必须是 **GitHub Actions**。如果被改回「分支」，每次 push 都会触发 Jekyll
 把 `main` 重新构建一遍，把 Actions 部署的产物覆盖掉，表现为整站 404。
 :::
+
+
+## 关于本站
+
+这是 Yooldon 的个人知识库，用 [VitePress](https://vitepress.dev/) 构建，托管在 GitHub Pages。
+
+## 这里放什么
+
+只放三类东西：
+
+| 类型 | 说明 |
+| --- | --- |
+| 判例 | 我做过什么判断，为什么，后来对不对 |
+| 参考 | 可查的事实，压缩成表格，标注出处与日期 |
+| 问题 | 还没想明白的，允许长期空着 |
+
+## 构建方式
+
+```bash
+pnpm install
+pnpm dev      # 本地预览 http://localhost:5173
+pnpm build    # 产物在 docs/.vitepress/dist
+```
+
+内容全部是 Markdown，可以直接被任何编辑器打开，也能整包喂给模型当上下文。
+
+## 联系
+
+- GitHub：[@Yooldon](https://github.com/Yooldon)

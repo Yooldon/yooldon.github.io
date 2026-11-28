@@ -2,17 +2,18 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo.
-echo  ============================================
-echo   发布到 GitHub
-echo   会自动 add + commit + push，约 1 分钟后上线
-echo  ============================================
+echo  ==============================================
+echo   Publish to GitHub
+echo   add + commit + push, live in about 1 minute
+echo  ==============================================
 echo.
-set /p MSG=提交说明（直接回车 = 自动用时间）: 
+set "MSG="
+set /p MSG=Commit message (press Enter to use timestamp): 
 if "%MSG%"=="" (
   call pnpm ship
 ) else (
   call pnpm ship "%MSG%"
 )
 echo.
-echo  按任意键关闭...
+echo  Press any key to close...
 pause >nul

@@ -12,29 +12,46 @@ status: settled
 
 ## 目录层级-文件夹结构
 
-以信息和知识
+以**信息&知识**分区为例
 ```text
 docs/
 ├─ knowledge/               ← 一级分区（导航栏分区）
-│  ├─ index.md              ← 分区首页（点「总览」看到的那页）
-│  └─ method/               ← 分组（可折叠的父页）
+│  ├─ index.md              ← 分区首页（「总览」页）
+│  └─ 01哲学/               ← 分组（可折叠的父页）
 │     ├─ index.md           ← 分组的名字和排序，写在它的 title / order 里
-│     ├─ note-structure.md  ← 子页
-│     └─ ai-era-notes.md    ← 子页
+│     ├─ 中哲.md            ← 子页，名字及排序写在它的 title / order 里
+│     ├─ 西哲.md            ← 子页，名字及排序写在它的 title / order 里
+│     └─ 心理学.md          ← 子页，名字及排序写在它的 title / order 里
+│  └─ 02宗教/               ← 分组（可折叠的父页）
+│     ├─ index.md           ← 分组的名字和排序，写在它的 title / order 里
+│  └─ 03社会科学/            ← 分组（可折叠的父页）
+│     ├─ index.md           ← 分组的名字和排序，写在它的 title / order 里
+...
 ```
 
-对应到页面上：
+## 增加或删除笔记
 
-| 位置 | 来源 |
-| --- | --- |
-| 顶部 Tab「信息&知识」 | `docs/knowledge/` 这个文件夹 + `config.mts` 的 `nav` |
-| 左侧「总览」 | 分区里的 `index.md` |
-| 左侧可折叠的「方法论」 | `docs/knowledge/method/` 这个子文件夹 + 它的 `index.md` |
-| 「像文档一样写笔记」 | `docs/knowledge/method/note-structure.md` |
+### 新建一级分区
 
-**一句话**：文件夹 = 分组，文件 = 页面，`index.md` = 这个文件夹在左侧显示的名字。
+三处都要动：
 
-## 加笔记的四种情况
+1. 建目录 `docs/reading/`，写 `index.md`（`title: 阅读`、`order: 4`）
+2. `config.mts` 的 `SECTIONS` 数组加 `'reading'`
+3. `config.mts` 的 `nav` 加一行 `{ text: '阅读', link: '/reading/', activeMatch: '^/reading/' }`
+
+### frontmatter 字段
+
+每个 md 文件开头两条 `---` 之间的部分：
+
+| 字段 | 必填 | 作用 |
+| --- | --- | --- |
+| `title` | 是 | 左侧菜单和页面标题；不写就用文件名 |
+| `order` | 否 | 排序，数字越小越靠前；不写按日期倒序 |
+| `date` | 否 | `2026-11-27`，只影响排序 |
+| `type` | 否 | `decision` / `failure` / `question` / `reference`，给自己看 |
+| `status` | 否 | `open` / `settled` / `stale` |
+| `source` | 否 | 事实类笔记的出处链接 |
+| `verified` | 否 | AI 参与过就写 `no` |
 
 ### 加到已有分组
 
@@ -75,27 +92,7 @@ order: 3
 
 左侧就多一个可折叠的「阅读笔记」。之后往里丢的 md 都归它。
 
-### 新建一级分区
 
-三处都要动：
-
-1. 建目录 `docs/reading/`，写 `index.md`（`title: 阅读`、`order: 4`）
-2. `config.mts` 的 `SECTIONS` 数组加 `'reading'`
-3. `config.mts` 的 `nav` 加一行 `{ text: '阅读', link: '/reading/', activeMatch: '^/reading/' }`
-
-## frontmatter 字段
-
-每个 md 文件开头两条 `---` 之间的部分：
-
-| 字段 | 必填 | 作用 |
-| --- | --- | --- |
-| `title` | 是 | 左侧菜单和页面标题；不写就用文件名 |
-| `order` | 否 | 排序，数字越小越靠前；不写按日期倒序 |
-| `date` | 否 | `2026-11-27`，只影响排序 |
-| `type` | 否 | `decision` / `failure` / `question` / `reference`，给自己看 |
-| `status` | 否 | `open` / `settled` / `stale` |
-| `source` | 否 | 事实类笔记的出处链接 |
-| `verified` | 否 | AI 参与过就写 `no` |
 
 ## Markdown 要学多少
 

@@ -172,6 +172,37 @@
     display: none !important;
   }
 
+  /*
+   * 顶层条目（父页）是文档站的列表样式：
+   * 条目之间不要分隔线，上下留白收紧，只保留文字的行距。
+   */
+  .VPSidebar .group + .group {
+    border-top: none !important;
+    padding-top: 0 !important;
+  }
+
+  .VPSidebar .group {
+    padding-top: 0 !important;
+  }
+
+  .VPSidebar .group:first-child {
+    padding-top: 12px !important;
+  }
+
+  .VPSidebarItem.level-0 {
+    padding-bottom: 4px !important;
+  }
+
+  .VPSidebarItem.level-0 > .item > .link > .text {
+    padding: 6px 0 !important;
+  }
+
+  /* 没有子页的父页是普通链接，别用分组标题那种粗体 */
+  .VPSidebarItem.level-0.is-link > .item > .link > .text {
+    font-weight: 500 !important;
+    color: var(--vp-c-text-1) !important;
+  }
+
   /* 正文从侧栏右边缘开始 */
   .VPContent.has-sidebar {
     padding-left: var(--vp-sidebar-width) !important;

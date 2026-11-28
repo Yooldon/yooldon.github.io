@@ -1,18 +1,23 @@
 /**
- * 一条命令发布：git add -A && git commit && git push
+ * 一条命令发布：构建自检 → git add -A → commit → push
  *
  *   pnpm ship                  # 自动用时间当提交说明
  *   pnpm ship "note: 缓存"     # 自定义说明
+ *   pnpm ship --no-check       # 跳过构建自检（明知构建有问题但必须推时用）
  *
- * 构建交给 GitHub Actions，本地不跑 build，省时间。
+ * 构建自检会先跑一次 vitepress build：
+ *   - 通过：继续提交推送（相当于提前跑一遍 CI）
+ *   - 失败：打印报错，什么都不提交，线上不会变
  */
 
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 
-const args = process.argv.slice(2)
+const rawArgs = process.argv.slice(2)
+const skipCheck = rawArgs.includes('--no-check')
+const args = rawArgs.filter((arg) => arg !== '--no-check')
+
 const message =
-  args.join(' ').trim() ||
-  `notes: ${new Date().toLocaleString('zh-CN', { hour12: false })}`
+  args.join(' ').trim() || `notes: ${new Date().toLocaleString('zh-CN', { hour12: false })}`
 
 function run(command, commandArgs, options = {}) {
   return execFileSync(command, commandArgs, { encoding: 'utf8', ...options })
@@ -35,6 +40,43 @@ if (!changed) {
   console.log('没有改动，跳过。')
   process.exit(0)
 }
+
+/* ---------------- 构建自检 ---------------- */
+
+if (!skipCheck) {
+  step('构建自检')
+
+  const result = spawnSync(
+    process.execPath,
+    ['node_modules/vitepress/bin/vitepress.js', 'build', 'docs'],
+    { encoding: 'utf8', env: process.env }
+  )
+
+  if (result.status !== 0) {
+    const output = `${result.stdout || ''}\n${result.stderr || ''}`
+
+    // 只挑关键几行，别把整段 rollup 堆栈糊上来
+    const highlights = output
+      .split(/\r?\n/)
+      .filter((line) => /dead link|error|Error|✖|failed/i.test(line) && line.trim())
+      .slice(0, 8)
+
+    console.error('\n构建失败，已中止发布（线上保持原样）。')
+    if (highlights.length) {
+      console.error('\n问题在这里：')
+      for (const line of highlights) console.error('  ' + line.trim())
+    }
+    console.error('\n常见原因：')
+    console.error('  1. 链接指向了不存在的页面 —— 检查 /xxx/yyy 是否还在')
+    console.error('  2. Markdown 语法错 —— 表格列数不齐、代码块没闭合')
+    console.error('  3. 确定要跳过检查：pnpm ship --no-check "说明"')
+    process.exit(1)
+  }
+
+  console.log('✓ 构建通过')
+}
+
+/* ---------------- 提交推送 ---------------- */
 
 step('暂存改动')
 run('git', ['add', '-A'], { stdio: 'inherit' })

@@ -197,9 +197,10 @@
     padding: 6px 0 !important;
   }
 
-  /* 没有子页的父页是普通链接，别用分组标题那种粗体 */
-  .VPSidebarItem.level-0.is-link > .item > .link > .text {
-    font-weight: 500 !important;
+  /* 父页标题统一加粗（只在标题这一层，不要波及子页） */
+  .VPSidebarItem.level-0 > .item > .link > .text,
+  .VPSidebarItem.level-0 > .item > .text {
+    font-weight: 700 !important;
     color: var(--vp-c-text-1) !important;
   }
 

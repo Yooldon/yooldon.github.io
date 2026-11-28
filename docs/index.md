@@ -3,15 +3,15 @@ layout: home
 
 hero:
   name: Yooldon 的知识库
-  text: 记录判断，而不是搬运知识
+  text: 好记性不如烂笔头
   tagline: AI 能查到的不记，AI 替不了的才写。这里的每一页都该回答一个问题：它改变了我什么。
   actions:
     - theme: brand
       text: 开始阅读
       link: /start/
     - theme: alt
-      text: 站点是怎么搭的
-      link: /start/site
+      text: 写作与维护手册
+      link: /start/guide
 
 features:
   - title: 判例，不是摘录

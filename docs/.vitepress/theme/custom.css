@@ -78,9 +78,9 @@
 @media (min-width: 960px) {
   :root {
     --vp-nav-height: 108px;
-    --gutter: 72px;
+    --gutter: 50px;
     /* 左边距变成 72 之后，272 宽的侧栏放不下分组箭头，加宽一点 */
-    --vp-sidebar-width: 320px;
+    --vp-sidebar-width: 280px;
     /* 取消 1440 的版面宽度上限：宽屏下正文两侧不要留空带 */
     --vp-layout-max-width: 4000px;
   }
@@ -215,16 +215,16 @@
    * aside / aside-content / VPDocAside / Outline 四层都收到 158。
    */
   .aside {
-    width: 190px !important;
-    min-width: 190px !important;
-    max-width: 190px !important;
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
   }
 
   .aside-content,
   .VPDocAside,
   .VPDocAsideOutline {
-    width: 158px !important;
-    max-width: 158px !important;
+    width: 220px !important;
+    max-width: 220px !important;
   }
 
   /* 目录变窄之后长标题会被截成省略号，改成换行显示 */

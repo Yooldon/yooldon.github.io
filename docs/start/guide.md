@@ -8,7 +8,7 @@ status: settled
 
 # 写作与维护手册
 
-功能查询：**修改导航分区**、**修改左侧分页**、**修改笔记内容，基本Markdown语言**、**修改样式**。
+功能查询：**修改导航分区**、**修改左侧分组（父页-子页）**、**修改笔记内容，Markdown语法基础**、**修改样式**等。
 
 ## 目录层级-文件夹结构
 
@@ -33,149 +33,163 @@ docs/
 
 ### 新建一级分区
 
-三处都要动：
-
-1. 建目录 `docs/reading/`，写 `index.md`（`title: 阅读`、`order: 4`）
-2. `config.mts` 的 `SECTIONS` 数组加 `'reading'`
-3. `config.mts` 的 `nav` 加一行 `{ text: '阅读', link: '/reading/', activeMatch: '^/reading/' }`
+三处同时修改
+1. 新建目录 `docs/knowledge/`，目录中增加文件 `index.md`（`title: 信息&知识`、`order: 0`）
+2. `docs/.vitepress/config.mts` 中的 `SECTIONS` 数组加 `'knowledge'`
+3. `docs/.vitepress/config.mts` 中的 `nav` 加一行 `{ text: '信息&知识', link: '/knowledge/', activeMatch: '^/knowledge/' }`
 
 ### frontmatter 字段
 
-每个 md 文件开头两条 `---` 之间的部分：
+每个 .md 文件开头两条 `---` 之间的部分：
 
 | 字段 | 必填 | 作用 |
 | --- | --- | --- |
 | `title` | 是 | 左侧菜单和页面标题；不写就用文件名 |
 | `order` | 否 | 排序，数字越小越靠前；不写按日期倒序 |
 | `date` | 否 | `2026-11-27`，只影响排序 |
-| `type` | 否 | `decision` / `failure` / `question` / `reference`，给自己看 |
+| `type` | 否 | `decision` / `failure` / `question` / `reference`，添加标签|
 | `status` | 否 | `open` / `settled` / `stale` |
 | `source` | 否 | 事实类笔记的出处链接 |
 | `verified` | 否 | AI 参与过就写 `no` |
 
-### 加到已有分组
+示意如下
+```markdown
+---
+title: 信息&知识
+order：0
+date：2026-11-27
+...
+---
+```
 
-在 `docs/knowledge/method/` 下新建 `why-note.md`：
+### 新建左侧分组（父页）
+
+在 `docs/knowledge/` 目录下新建 `01哲学`文件夹，同时在 `docs/knowledge/01哲学/`目录中增加文件 `index.md`（`title: 哲学`、`order: 1`）。
 
 ```markdown
 ---
-title: 为什么要写笔记
-order: 3
+title: 哲学
+order: 1
 date: 2026-11-27
 ---
-
-# 为什么要写笔记
-
-正文从这里开始。
+分组中`index.md`文件中的`order`决定分组的顺序。
 ```
 
-左侧「方法论」下面立刻多一项。**不用改任何配置**。
+### 新建子页
 
-### 加到分区首页
-
-直接放在 `docs/knowledge/` 根目录，和它的 `index.md` 并列。左侧会出现在「总览」之后。
-
-### 新建父页
-
-建文件夹 `docs/knowledge/reading/`，里面放一个 `index.md`：
+在 `docs/knowledge/01哲学/` 目录下新建文件`中哲.md`（`title: 中哲`、`order: 1`）。
 
 ```markdown
 ---
-title: 阅读笔记
-order: 3
+title: 中哲
+order: 1
+date: 2026-11-27
 ---
-
-# 阅读笔记
-
-这个分组收读书笔记。
+子页 `中哲.md`文件中的`order`决定子页的顺序。
 ```
 
-左侧就多一个可折叠的「阅读笔记」。之后往里丢的 md 都归它。
+## Markdown 基本语法
 
-
-
-## Markdown 要学多少
-
-**只需要认这 7 个符号**，其余都可以不学：
-
-| 写法 | 效果 |
+| 语法 | 效果 |
 | --- | --- |
 | `# 标题` / `##` / `###` | 一级/二级/三级标题（二级三级会进右侧目录） |
-| `**加粗**` | **加粗** |
-| `- 一项` | 无序列表 |
-| `1. 一项` | 有序列表 |
+| `**加粗文本**` | **加粗文本** |
+| `*斜体文本*` | *斜体文本*|
+| `***加粗斜体文本***` | ***加粗斜体文本*** |
+| `- 内容` | 无序列表 |
+| `1. 内容` | 有序列表 |
 | `\| 列 \| 列 \|` | 表格 |
-| `` `代码` `` | 行内代码 |
-| `[文字](地址)` | 链接 |
+| `内容`| `文本及背景颜色填充`|
+| `[文字](地址)` | 网页链接 |
 
-**不用学 Markdown 也能写**：直接敲中文段落，一行一段，空行分段，就能发布。符号只是让内容更好读。
+表格写法
+```markdown
+| 标题1 | 标题2 | 标题3 | `标题`
+| --- | --- | --- | `标题与内容分段`
+| 内容11 | 内容12 | 内容13 | `内容第一行`
+| 内容21 | 内容22 | 内容23 | `内容第一行`
+```
+表给示意
+| 标题1 | 标题2 | 标题3 | 
+| --- | --- | --- | 
+| 内容11 | 内容12 | 内容13 | 
+| 内容21 | 内容22 | 内容23 | 
 
-表格至少要会，因为这是这个站的核心写法：
+### 代码块、提示块、注意块、警示块
+
+1. 代码块：三个反引号+语言名称，自带高亮和复制按钮。
+
+````markdown
+```markdown
+代码或文本内容
+```
+````
+
+2. 提示块：三个冒号+tip+提示标题，自带高亮和蓝色背景填充。
 
 ```markdown
-| 方案 | 优点 | 缺点 |
-| --- | --- | --- |
-| A | 快 | 贵 |
+::: tip 提示
+内容
+:::
 ```
 
-### 本站额外支持两样
-
-提示块（比加粗更显眼，用来放默认值、坑、警告）：
-
-```markdown
-::: tip 小提示
+::: tip 提示
 内容
 :::
 
+3. 注意块：三个冒号+warning+注意标题，自带高亮和黄色背景填充。
+
+```markdown
 ::: warning 注意
 内容
 :::
 ```
 
-代码块（三个反引号 + 语言名，自带高亮和复制按钮）：
+::: warning 注意
+内容
+:::
 
-````markdown
-```python
-print("hello")
+4. 警示块：三个冒号+danger+警示标题，自带高亮和红色背景填充。
+
+```markdown
+::: danger 警示
+内容
+:::
 ```
-````
 
-## 右侧目录是自动的
+::: danger 警示
+内容
+:::
 
-是的，完全自动：
+## 右侧目录-自动生成
 
-- 它抓的是正文里的 `##` 和 `###` 标题，按出现顺序排
-- **标题改了，目录跟着改**，不用维护第二份
-- `####` 及更深的标题不进目录（故意这样，免得目录变成一锅粥）
-- 标题就是目录文字，所以标题要写成能一眼看懂的短句，别写「一、」「补充」这种
+- 抓取正文里的 `##` 和 `###` 二级和三级标题，按先后顺序排序。
+- **标题改了，目录自动跟着改**
+- 控制目录层级，`####` 及更深的标题不进目录，用加粗或列表。
 
-想控制目录，就控制标题层级：**正文只分两层**，更细的结构用加粗或列表。
+## 网页布局样式修改
 
-## 改宽度和间距
-
-样式集中在两个文件：
-
-| 文件 | 管什么 |
+| 文件 | 作用 |
 | --- | --- |
 | `docs/.vitepress/theme/custom.css` | 布局、留白、配色、字体 |
 | `docs/.vitepress/theme/components/SectionTabs.vue` | 第二行分类栏的字号、间距、下划线 |
 
-常用的几个值（都在 `custom.css` 的 `@media (min-width: 960px)` 里）：
+常用值（都在 `custom.css` 的 `@media (min-width: 960px)` 里）：
 
-| 想改 | 改这个 | 当前值 |
+| 修改 | 函数 | 当前值 |
 | --- | --- | --- |
-| 整体左边距（logo / 分类 / 目录共用） | `--gutter` | `72px` |
-| 左侧目录栏宽度 | `--vp-sidebar-width` | `320px` |
+| 整体左边距（logo / 分类 / 目录共用） | `--gutter` | `50px` |
+| 左侧目录栏宽度 | `--vp-sidebar-width` | `280px` |
 | 头部总高度 | `--vp-nav-height` | `108px`（64 第一行 + 44 分类行） |
 | 正文离左侧目录的距离 | `.VPDoc .container` 的 `padding-left` | `16px`（加上容器自身 32，实际 48） |
-| 右侧目录栏宽度 | `.aside` | `190px` |
+| 右侧目录栏宽度 | `.aside` | `250px` |
 
 ::: warning 有两组值必须成组改
-- 右侧目录是**四个选择器**一起控制宽度：`.aside`（190）、`.aside-content` / `.VPDocAside` / `.VPDocAsideOutline`（158）。只改一个会溢出。
+- 右侧目录是**四个选择器**一起控制宽度：`.aside`（250）、`.aside-content` / `.VPDocAside` / `.VPDocAsideOutline`（220）。只改一个会溢出。
 - `--gutter` 改了，导航、分类栏、侧栏三处会一起动，这是设计好的；侧栏里 `.group` 的负外边距也跟着它算，别单独写死数字。
 :::
 
-改配色最简单，改 `:root` 里的品牌色：
+修改配色，改 `:root` 里的品牌色：
 
 ```css
 :root {
@@ -183,72 +197,40 @@ print("hello")
 }
 ```
 
-改完保存，`pnpm dev` 会热更新，立刻能看到效果。
-
-## 改完怎么发布
-
-三种方式，挑一种顺手就行。
-
-### 方式一：网页改
+## 如何发布
+### 方式一：网页修改及发布
 
 1. 打开 <https://github.com/Yooldon/yooldon.github.io>
-2. 进到 `docs/` 下对应目录，**Add file → Create new file**（改已有文件就点铅笔图标）
+2. 进到 `docs/` 下对应目录，**Add file → Create new file**（改已有文件就点编辑）
 3. 写完点 **Commit changes**
 4. 等 1 分钟，Actions 自动构建部署
 
-适合：在别人电脑上、手机上、只想改两句话的时候。
+适用：在手机或电脑上小范围修改，直接登录Github网页修改。
 
 ### 方式二：本地命令
 
 ```bash
 cd D:\Documents\Project\知识笔记
-pnpm dev                    # 浏览器打开 http://localhost:5173 边写边看
-# 写完，另开一个终端：
-pnpm ship "note: 今天写的这篇"
-```
+pnpm dev                   # PowerShell键入上述命令，浏览器打开预览网址http://localhost:5173 
+# 本地文件夹修改，.md文件保存后浏览器自动刷新预览。
 
-`pnpm ship` 会自动 `git add` + `commit` + `push`，引号里是提交说明，不写就用时间。
+cd D:\Documents\Project\知识笔记     
+pnpm ship "修改说明"        # 另开一个终端，原来到终端保持运行，键入上述命令执行推送，并部署至Github上。
+# 打开Github Action网页https://github.com/Yooldon/yooldon.github.io/actions 查看是否部署成功。
+```
 
 ### 方式三：挂机发布
 
 ```bash
+cd D:\Documents\Project\知识笔记
 pnpm watch:push
+#监听 `docs/`目录下的文件变化，停止修改 2 分钟就自动提交并推送。窗口关掉就停止监听。
 ```
 
-盯着 `docs/`，你停手 2 分钟就自动提交并推送。窗口关掉就停。
-
-## 出问题先看这几条
-
-| 现象 | 多半是 | 怎么办 |
-| --- | --- | --- |
-| 左侧没出现新页面 | 没写 `title`，或放错目录 | 检查 frontmatter 和文件位置 |
-| 分组没出现 | 文件夹里缺 `index.md` | 补一个，写上 `title` |
-| Actions 红叉 | Markdown 里有死链或语法错 | 点进 Actions 看报错行号，或本地 `pnpm build` 复现 |
-| 页面 404 | 链接写成了带 `.html` | 链接写 `/knowledge/method/xxx`，不带后缀 |
-| 右侧目录是空的 | 正文只有 `#` 一级标题 | 用 `##` 分段 |
-| 中文搜不到 | 搜索按词匹配 | 标题里用完整词，别用缩写 |
+`D:\Documents\Project\知识笔记`目录下已有方式二及方式三的命令脚本，`1-本地预览.cmd` `2-发布.cmd` `3-自动发布.cmd`。
 
 ::: danger 三件不要动
 - `docs/.vitepress/dist/`：构建产物，每次构建会被覆盖
 - `.git-ca/`、`.gh-token.txt`：本机的证书和令牌，已 gitignore
-- 在 md 里写 Windows 绝对路径（`D:\...`）：网页上打不开，用 `/knowledge/...` 这种站内路径
-:::
-
-## 记住三句话
-
-1. **建文件 = 加页面，建文件夹 = 加分组**
-2. **标题决定右侧目录**，所以标题要写得像问题
-3. **写完 `pnpm ship`**，一分钟上线
-
-## 加一篇笔记
-
-四步，都不需要改配置：
-
-1. 在对应分区下新建文件，例如 `docs/knowledge/method/my-note.md`。
-2. 写 frontmatter：`title` 必填，`date`、`order`、`type` 选填。
-3. 写正文：一句话定义 → 表格 → 坑 → 例子 → 我的判断。
-4. `git add . && git commit -m "note: my-note" && git push`，等一分钟自动上线。
-
-::: tip 排序
-想把它固定在分类第一位，加 `order: 1`；不写就是按日期倒序排。
+- 在 `.md` 里写 Windows 绝对路径（`D:\...`）：网页上打不开，用 `/knowledge/...` 这种站内路径
 :::

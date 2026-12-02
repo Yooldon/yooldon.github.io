@@ -36,14 +36,26 @@ try {
 
 const changed = run('git', ['status', '--porcelain']).trim()
 
-if (!changed) {
+// 工作区干净，但可能有上次推送失败、还压在本地没发出去的提交
+let ahead = 0
+try {
+  ahead = Number(run('git', ['rev-list', '--count', '@{u}..HEAD']).trim())
+} catch {
+  ahead = 0
+}
+
+if (!changed && ahead === 0) {
   console.log('没有改动，跳过。')
   process.exit(0)
 }
 
-/* ---------------- 构建自检 ---------------- */
+if (!changed && ahead > 0) {
+  console.log(`工作区干净，但有 ${ahead} 个提交还没推送。`)
+}
 
-if (!skipCheck) {
+/* ---------------- 构建自检（只针对未提交的改动） ---------------- */
+
+if (!skipCheck && changed) {
   step('构建自检')
 
   const result = spawnSync(
@@ -78,11 +90,13 @@ if (!skipCheck) {
 
 /* ---------------- 提交推送 ---------------- */
 
-step('暂存改动')
-run('git', ['add', '-A'], { stdio: 'inherit' })
+if (changed) {
+  step('暂存改动')
+  run('git', ['add', '-A'], { stdio: 'inherit' })
 
-step(`提交：${message}`)
-run('git', ['commit', '-m', message], { stdio: 'inherit' })
+  step(`提交：${message}`)
+  run('git', ['commit', '-m', message], { stdio: 'inherit' })
+}
 
 step('推送')
 try {

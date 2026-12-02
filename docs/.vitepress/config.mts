@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { katex } from '@mdit/plugin-katex'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 
 /**
@@ -179,6 +180,10 @@ export default defineConfig({
   markdown: {
     lineNumbers: true,
     image: { lazyLoading: true },
+    // 用 KaTeX 渲染公式：行内 $...$，独立成行 $$...$$
+    config: (md) => {
+      md.use(katex)
+    },
   },
 
   themeConfig: {
